@@ -10,8 +10,12 @@ entity Risks
     criticality : Integer;
     miti : Association to one Mitigations;
     
-    // STORE ONLY THE BUSINESS PARTNER ID
+    // Store the BusinessPartner ID
     supplier_BusinessPartner : String(10);
+    
+    // Store BusinessPartner data locally (cached from external service)
+    BusinessPartnerFullName : String(200);
+    BusinessPartnerIsBlocked : Boolean;
 }
 
 entity Mitigations
