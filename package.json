@@ -39,12 +39,13 @@
         "db": "hana",
         "auth": "xsuaa"
       },
-      "auth": {
-        "[development]": {
-          "kind": "dummy"
+      "[development]": {
+        "db": {
+          "kind": "hana",
+          "model": ["db/schema.cds"]
         },
-        "[production]": {
-          "kind": "xsuaa"
+        "auth": {
+          "kind": "dummy"
         }
       },
       "BusinessPartnerA2X": {
