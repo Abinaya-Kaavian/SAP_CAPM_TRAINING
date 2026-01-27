@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "A simple CAP project.",
   "private": true,
-
+ 
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap-cloud-sdk/http-client": "^4.3.1",
@@ -18,12 +18,12 @@
     "hdb": "^2.26.4",
     "passport": "^0.7.0"
   },
-
+ 
   "devDependencies": {
     "@cap-js/sqlite": "^2",
     "@sap/dev-cap-tools": "^1.31.0"
   },
-
+ 
   "scripts": {
     "start": "cds-serve",
     "start-local": "npm run generate-entry-point && npm run cds-watch",
@@ -32,7 +32,7 @@
     "watch-riskmanagement.risks": "cds watch --open riskmanagement.risks/webapp/index.html?sap-ui-xx-viewCache=false",
     "test": "echo \"No unit tests defined\""
   },
-
+ 
   "cds": {
     "requires": {
       "[production]": {
@@ -61,10 +61,11 @@
       }
     }
   },
-
+ 
   "lcap": true,
-
+ 
   "sapux": [
     "app/riskmanagement.risks"
   ]
 }
+ 

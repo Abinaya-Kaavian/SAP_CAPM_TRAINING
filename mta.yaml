@@ -2,10 +2,11 @@ _schema-version: '3.1'
 ID: RiskManagement
 version: 1.0.0
 description: A simple CAP project.
+
 parameters:
   deploy_mode: html5-repo
   enable-parallel-deployments: true
-  subdomain: 2cf5da7dtrial
+  subdomain: 8c98b2b0trial
 build-parameters:
   before-all:
     - builder: custom
@@ -227,3 +228,5 @@ resources:
       service: html5-apps-repo
       service-plan: app-host
       service-name: RiskManagement-html5-apps-repo-host
+ 
+ 
