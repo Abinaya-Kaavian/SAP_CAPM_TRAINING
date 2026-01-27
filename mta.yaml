@@ -14,7 +14,6 @@ build-parameters:
         - mkdir -p build/dist
         - rm -rf build/ui-deployer
         - mkdir -p build/ui-deployer
-        - mkdir -p build/launchpad  # <-- ADDED: Create the missing directory
     - builder: custom
       commands:
         - npm install --production
@@ -128,21 +127,6 @@ modules:
       - name: RiskManagement-service-destination
         parameters:
           content-target: true
-  - name: RiskManagement-launchpad
-    type: html5
-    path: build/launchpad
-    build-parameters:
-      builder: custom
-      commands:
-        - npm install
-        - >-
-          npx -p @ui5/cli@^3.0.0 ui5 build --dest dist
-          --include-task=generateCachebusterInfo
-        - bash -c "cd dist && npx bestzip ../../../build/dist/launchpad.zip *"
-        - rm -rf dist
-      _artifactName: launchpad.zip
-      supported-platforms: []
-      build-result: ../../build/dist
   - name: RiskManagement-aux-ui-deployer
     type: com.sap.application.content
     path: build/ui-deployer
@@ -153,10 +137,7 @@ modules:
           artifacts:
             - riskmanagementrisks.zip
           target-path: resources
-        - name: RiskManagement-launchpad
-          artifacts:
-            - launchpad.zip
-          target-path: resources
+        # REMOVED: Launchpad reference since we're removing the launchpad module
     requires:
       - name: RiskManagement-service-html5-apps-repo-host
         parameters:
